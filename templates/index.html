@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="DOUR INTERNET Home and Corporate internet packages. Request a new connection or submit a customer complaint online.">
+  <title>DOUR INTERNET | Customer Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="DOUR INTERNET Home">
+    <span class="brand-mark">D</span>
+    <span class="brand-name">DOUR <b>INTERNET</b><small>CUSTOMER PORTAL</small></span>
+  </a>
+  <nav class="desktop-nav">
+    <a href="#home-packages">Home</a><a href="#corporate-packages">Corporate</a>
+    <a href="#connection">New Connection</a><a href="#complaint">Complaint</a>
+  </nav>
+  <a class="nav-call" href="tel:+8801979730813"><span>Call Us</span> 01979730813</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="pulse"></span> YOUR CONNECTION. OUR COMMITMENT.</span>
+      <h1>Internet that<br><em>moves you forward.</em></h1>
+      <p>বাসা কিংবা ব্যবসা—আপনার প্রয়োজন অনুযায়ী নির্ভরযোগ্য Internet Package বেছে নিন। নতুন সংযোগের অনুরোধ অথবা অভিযোগ জমা দিন অনলাইনেই।</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#home-packages">Explore Packages <span>↗</span></a>
+        <a class="btn outline" href="#connection">Get a New Connection</a>
+      </div>
+      <div class="hero-meta"><span><i></i> No portal login required</span><span><i></i> Online request submission</span></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-grid"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+      <div class="core"><div class="core-inner">D</div></div>
+      <div class="signal signal-one"></div><div class="signal signal-two"></div><div class="signal signal-three"></div>
+      <div class="visual-caption"><span class="live-dot"></span> ALWAYS CONNECTED</div>
+      <div class="floating-card"><span class="mini-icon">⌁</span><span><b>Fast Connectivity</b><small>For home & business</small></span></div>
+    </div>
+  </section>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="alerts" role="status">{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+
+  <section class="trust-row">
+    <div><span class="trust-icon">⌂</span><span><b>Home Internet</b><small>Plans for everyday use</small></span></div>
+    <div><span class="trust-icon">▦</span><span><b>Corporate Internet</b><small>Business-focused connectivity</small></span></div>
+    <div><span class="trust-icon">◷</span><span><b>Customer Support</b><small>Request help online</small></span></div>
+  </section>
+
+  <section class="section" id="home-packages">
+    <div class="section-head">
+      <div><span class="eyebrow">FOR YOUR HOME</span><h2>Home <em>Packages</em></h2></div>
+      <p>দৈনন্দিন browsing, streaming ও পরিবারের Internet ব্যবহারের জন্য Home Package বেছে নিন।</p>
+    </div>
+    <div class="package-grid home-grid">
+      {% for p in home_packages %}
+      <article class="package-card">
+        <div class="card-top"><span class="plan-chip">HOME PLAN</span><span class="card-index">{{ "%02d"|format(loop.index) }}</span></div>
+        <h3>{{ p.name }}</h3><div class="speed">{{ p.speed }}</div>
+        <div class="price">৳{{ "{:,}".format(p.price) }}<small> / month</small></div>
+        <div class="card-rule"></div><p>Reliable home internet for your everyday digital life.</p>
+        <a class="text-link" href="#connection">Request this package <span>→</span></a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section corporate-section" id="corporate-packages">
+    <div class="section-head">
+      <div><span class="eyebrow">BUILT FOR BUSINESS</span><h2>Corporate <em>Packages</em></h2></div>
+      <p>ব্যবসা ও প্রতিষ্ঠানের জন্য Dedicated Bandwidth এবং Priority Support-সহ Corporate Internet।</p>
+    </div>
+    <div class="corporate-feature-row">
+      {% for feature in corporate_features %}
+      <div class="feature-pill"><span>✓</span>{{ feature }}</div>
+      {% endfor %}
+    </div>
+    <div class="package-grid corporate-grid">
+      {% for p in corporate_packages %}
+      <article class="package-card corporate-card {% if loop.index == 3 %}featured{% endif %}">
+        <div class="card-top"><span class="plan-chip corporate-chip">CORPORATE</span>{% if loop.index == 3 %}<span class="popular">POPULAR</span>{% endif %}</div>
+        <h3>{{ p.name }}</h3><div class="speed">{{ p.speed }}</div>
+        <div class="price">৳{{ "{:,}".format(p.price) }}<small> / month</small></div>
+        <div class="card-rule"></div>
+        <ul class="included">
+          {% for feature in corporate_features %}<li><span>✓</span>{{ feature }}</li>{% endfor %}
+        </ul>
+        <a class="text-link" href="#connection">Request this package <span>→</span></a>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="price-note">* Corporate package prices are monthly rates. Final service feasibility and installation details will be confirmed by the DOUR INTERNET team.</p>
+  </section>
+
+  <section class="section form-section" id="connection">
+    <div class="section-head">
+      <div><span class="eyebrow">START YOUR CONNECTION</span><h2>New Connection <em>Request</em></h2></div>
+      <p>নতুন Internet Connection নিতে নিচের Form পূরণ করে Submit করুন। আমাদের টিম আপনার সঙ্গে যোগাযোগ করবে।</p>
+    </div>
+    <div class="form-layout">
+      <div class="form-aside">
+        <div class="aside-symbol">↗</div><h3>Let's get you<br>connected.</h3>
+        <p>আপনার নাম, মোবাইল নম্বর, ঠিকানা ও পছন্দের Package দিন। Portal ব্যবহার করতে কোনো Login প্রয়োজন নেই।</p>
+        <div class="aside-note"><span>01</span> Submit your details</div>
+        <div class="aside-note"><span>02</span> Our team contacts you</div>
+        <div class="aside-note"><span>03</span> Confirm connection feasibility</div>
+      </div>
+      <form class="form-card" method="post" action="{{ url_for('submit_connection') }}">
+        {{ connection_form.hidden_tag() }}
+        <div class="honeypot">{{ connection_form.website.label }}{{ connection_form.website() }}</div>
+        <div class="form-grid">
+          <label>{{ connection_form.full_name.label }} *{{ connection_form.full_name(placeholder="আপনার সম্পূর্ণ নাম", autocomplete="name") }}</label>
+          <label>{{ connection_form.phone.label }} *{{ connection_form.phone(placeholder="01XXXXXXXXX", autocomplete="tel", inputmode="tel") }}</label>
+          <label class="wide">{{ connection_form.address.label }} *{{ connection_form.address(placeholder="বাড়ি, রোড, এলাকা, থানা, জেলা", rows="3") }}</label>
+          <label class="wide">{{ connection_form.package.label }} *{{ connection_form.package() }}</label>
+          <label class="wide">{{ connection_form.note.label }}{{ connection_form.note(placeholder="ঐচ্ছিক — আপনার সুবিধাজনক সময় বা অন্য তথ্য", rows="2") }}</label>
+        </div>
+        <button class="btn primary submit-btn" type="submit">Submit Connection Request <span>→</span></button>
+        <p class="form-footnote">আপনার দেওয়া তথ্য শুধু Request-এর প্রয়োজনে ব্যবহার করা হবে।</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section complaint-section" id="complaint">
+    <div class="section-head">
+      <div><span class="eyebrow">CUSTOMER CARE</span><h2>Submit a <em>Complaint</em></h2></div>
+      <p>আপনি যদি DOUR INTERNET-এর Existing Customer হন, তাহলে আপনার সমস্যার কথা জানান।</p>
+    </div>
+    <div class="complaint-layout">
+      <div class="complaint-info">
+        <span class="support-icon">✳</span><h3>We’re here<br>to help.</h3>
+        <p>অভিযোগ জমা দেওয়ার জন্য Customer ID ও আপনার Registered Mobile Number প্রয়োজন।</p>
+        <div class="required-line"><span>✓</span> Customer ID required</div>
+        <div class="required-line"><span>✓</span> Mobile number required</div>
+        <a href="tel:+8801979730813" class="support-phone">Need urgent help? <b>01979730813</b></a>
+      </div>
+      <form class="form-card" method="post" action="{{ url_for('submit_complaint') }}">
+        {{ complaint_form.hidden_tag() }}
+        <div class="honeypot">{{ complaint_form.website.label }}{{ complaint_form.website() }}</div>
+        <div class="form-grid">
+          <label>{{ complaint_form.customer_id.label }} *{{ complaint_form.customer_id(placeholder="আপনার Customer ID") }}</label>
+          <label>{{ complaint_form.phone.label }} *{{ complaint_form.phone(placeholder="Registered mobile number", inputmode="tel") }}</label>
+          <label class="wide">{{ complaint_form.complaint_type.label }} *{{ complaint_form.complaint_type() }}</label>
+          <label class="wide">{{ complaint_form.details.label }} *{{ complaint_form.details(placeholder="আপনার সমস্যাটি বিস্তারিত লিখুন...", rows="4") }}</label>
+        </div>
+        <button class="btn primary submit-btn" type="submit">Submit Complaint <span>→</span></button>
+        <p class="form-footnote">Complaint Submit করার জন্য Website-এ Login করতে হবে না।</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-copy"><span class="eyebrow">GET IN TOUCH</span><h2>Need to talk<br>to our team?</h2><p>নতুন সংযোগ বা সাধারণ তথ্যের জন্য সরাসরি আমাদের সঙ্গে যোগাযোগ করুন।</p></div>
+    <div class="contact-card">
+      <div class="contact-item"><span class="contact-icon">☎</span><div><small>CALL OUR OFFICE</small><a href="tel:+8801979730813">01979730813</a></div></div>
+      <div class="contact-item"><span class="contact-icon">⌖</span><div><small>OFFICE ADDRESS</small><p>Bhetulia, Post Office: Tetulia – 9480,<br>Kaliganj, Satkhira, Bangladesh.</p></div></div>
+      <a class="whatsapp-link" href="https://wa.me/8801979730813" target="_blank" rel="noopener noreferrer">Contact on WhatsApp <span>↗</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="#top"><span class="brand-mark">D</span><span class="brand-name">DOUR <b>INTERNET</b><small>CUSTOMER PORTAL</small></span></a>
+  <p>© 2026 DOUR INTERNET. All rights reserved.</p>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>
